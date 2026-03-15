@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Avoid direct access to sensitive files
+RewriteRule ^(config|includes)/ - [F,L]
+
+# Clean URL for stats (e.g., link.com/abc+)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9]+)\+$ stats.php?code=$1 [L,QSA]
+
+# Clean URL for redirect.php (e.g., link.com/abc)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9]+)$ redirect.php?code=$1 [L,QSA]
